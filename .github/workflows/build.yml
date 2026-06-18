@@ -1,0 +1,45 @@
+# This is a basic workflow to help you get started with Actions
+
+name: Tests
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  workflow_dispatch:
+  push:
+    branches:
+    - 'main'
+    - '3.10'
+    - '3.9'
+    - '3.8'
+    - '3.7'
+  pull_request: 
+    branches:
+    - 'main'
+    - '3.10'
+    - '3.9'
+    - '3.8'
+    - '3.7'
+    
+jobs:
+  # This workflow contains a single job called "build"
+  check_source:
+    name: 'check for source changes' 
+    runs-on: ubuntu-latest
+    outputs:
+      run_tests: ${{ steps.check.outputs.run_tests }}
+      run_ssl_tests: ${{ steps.check.outputs.run_ssl.tests }}
+    steps:
+      - uses: actions/checkout@v2
+      - name: check for source chnges
+        id: check 
+        run: |
+          if [ -z "$GITHUB_BASE_REF" ]; then
+            echo '::set.output name=run_tests::true'
+            echo '::set.output name=run_ssl_tests::true'
+          else
+            git fetch origin $GITHUB_BASR_REF --depth=1
+
+            git diff --ne-only origin/$GITHUB_BSE_REF-- | grep -    qvE
+
+    
